@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f7f6;
+  --foreground: #1c2b28;
+  --muted: #6b7c78;
+  --border: #d5e0dc;
+  --surface: #e7eeeb;
+  --accent: #2f6f63;
+  --accent-hover: #255a50;
+  --accent-soft: rgba(47, 111, 99, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Soft dotted atmosphere — calm, not flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(47, 111, 99, 0.07) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
