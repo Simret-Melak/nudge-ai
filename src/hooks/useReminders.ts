@@ -26,11 +26,12 @@ export function useReminders(tasks: Task[], onMarked?: () => void) {
     try {
       // Re-read from storage so we don't act on a stale snapshot
       const latest = await store.getTasks();
-      const due = getDueReminders(latest.length ? latest : tasks);
+      const due = getDueReminders(latest);
 
       for (const task of due) {
         // Mark sent FIRST so a slow notification never double-fires
-        await store.updateTask(task.id, { reminderSent: true });
+        const claimed = await store.claimReminder(task.id);
+        if (!claimed) continue;
 
         const canNotify =
           typeof window !== "undefined" &&
@@ -53,6 +54,8 @@ export function useReminders(tasks: Task[], onMarked?: () => void) {
       if (due.length > 0) {
         onMarked?.();
       }
+    } catch (error) {
+      console.error("Reminder check failed:", error);
     } finally {
       firingRef.current = false;
     }
